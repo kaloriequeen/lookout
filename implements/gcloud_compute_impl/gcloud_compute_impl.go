@@ -13,7 +13,7 @@ import (
 )
 
 func runGcloudInstanceList(gcloud_project string) ([]map[string]interface{}, error) {
-	output, logs, err := localexec.ExecReadOutput("gcloud", []string{"compute", "instances", "list", "--format=json", "--project=" + gcloud_project})
+	output, logs, err := localexec.ExecReadOutput(nil, "gcloud", "compute", "instances", "list", "--format=json", "--project="+gcloud_project)
 	if err != nil {
 		return nil, err
 	}
