@@ -1,0 +1,45 @@
+implements:
+  running instance count:
+    source_file: gcloud_compute_impl
+    source_url: https://github.com/kaloriequeen/lookout/releases/latest/download/gcloud_compute_impl
+    observes:
+      entity: gcloud_running_instances
+      query: count
+      args:
+        - count
+        - instances
+        - RUNNING
+        - __obsv_instance__
+  terminated instance count:
+    source_file: gcloud_compute_impl
+    source_url: https://github.com/kaloriequeen/lookout/releases/latest/download/gcloud_compute_impl
+    observes:
+      entity: gcloud_terminated_instances
+      query: count
+      args:
+        - count
+        - instances
+        - TERMINATED
+        - __obsv_instance__
+  running instance name list:
+    source_file: gcloud_compute_impl
+    source_url: https://github.com/kaloriequeen/lookout/releases/latest/download/gcloud_compute_impl
+    observes:
+      entity: gcloud_running_instances
+      query: names
+      args:
+        - list
+        - instances
+        - RUNNING
+        - __obsv_instance__
+  terminated instance name list:
+    source_file: gcloud_compute_impl
+    source_url: https://github.com/kaloriequeen/lookout/releases/latest/download/gcloud_compute_impl
+    observes:
+      entity: gcloud_terminated_instances
+      query: names
+      args:
+        - list
+        - instances
+        - TERMINATED
+        - __obsv_instance__
